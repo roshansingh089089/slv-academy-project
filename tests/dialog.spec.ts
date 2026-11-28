@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
 
 const widths = [320, 390, 768, 1024, 1440];
 
 for (const width of widths) {
   test(`${width}px booking dialog position, focus, and scroll`, async ({ page, browserName }) => {
     const height = width <= 390 ? 700 : 900;
-    await page.setExtraHTTPHeaders({ 'cf-connecting-ip': `synthetic-dialog-${browserName}-${width}` });
+    await page.setExtraHTTPHeaders({ 'cf-connecting-ip': `synthetic-dialog-${browserName}-${width}-${randomUUID()}` });
     await page.setViewportSize({ width, height });
     await page.goto('/');
     const trigger = page.getByRole('button', { name: 'Book a free demo' });
