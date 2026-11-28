@@ -17,7 +17,7 @@ export function createCookieSupabaseClient(
       setAll(values) {
         setAll(values.map(({ name, value, options }) => ({
           name, value,
-          options: { ...options, httpOnly: true, secure: mode === 'production', sameSite: 'lax', path: '/' },
+          options: { ...options, httpOnly: true, secure: mode !== 'local', sameSite: 'lax', path: '/' },
         })));
       },
     },

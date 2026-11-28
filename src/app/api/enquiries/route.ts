@@ -19,6 +19,11 @@ async function verifyTurnstile(token: string | undefined, request: NextRequest):
 }
 
 export async function POST(request: NextRequest) {
+  // Public submissions remain closed until the widget, trusted client address,
+  // and production abuse controls have been reviewed together.
+  if (process.env.ENABLE_PUBLIC_ENQUIRIES !== 'true' || process.env.APP_ENV !== 'local') {
+    return reply({ error: 'Online enquiries are temporarily unavailable. Please call or WhatsApp us.' }, 503);
+  }
   const key = request.headers.get('idempotency-key');
   if (!key || !/^[a-zA-Z0-9_-]{16,100}$/.test(key)) return reply({ error: 'A valid Idempotency-Key header is required.' }, 400);
   if (Number(request.headers.get('content-length') ?? '0') > 4096) return reply({ error: 'Request is too large.' }, 413);

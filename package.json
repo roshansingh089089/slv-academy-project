@@ -8,9 +8,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy:testing": "opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --keep-vars",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:responsive": "playwright test",
+    "test:worker:auth": "playwright test tests/admin.spec.ts -c playwright.worker.smoke.config.ts",
     "db:start": "supabase start -x realtime,storage-api,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor",
     "db:stop": "supabase stop",
     "db:test": "supabase test db && node --test tests/local-api.test.mjs",
@@ -21,6 +26,7 @@
     "admin:provision:local": "node scripts/provision-local-admin.mjs"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "next": "16.4.6",
@@ -36,6 +42,7 @@
     "@types/react-dom": "^19",
     "supabase": "^3.4.0",
     "tailwindcss": "4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.0"
   }
 }

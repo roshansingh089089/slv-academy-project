@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
   // Clear local cookies even if the Auth sign-out request could not reach Supabase.
   for (const cookie of request.cookies.getAll()) {
     if (/^sb-[a-z0-9-]+-auth-token(?:\.\d+)?$/.test(cookie.name)) {
-      response.cookies.set(cookie.name, '', { httpOnly: true, sameSite: 'lax', secure: getSupabasePublicConfig().mode === 'production', path: '/', maxAge: 0 });
+      response.cookies.set(cookie.name, '', { httpOnly: true, sameSite: 'lax', secure: getSupabasePublicConfig().mode !== 'local', path: '/', maxAge: 0 });
     }
   }
   return response;

@@ -1,7 +1,0 @@
-// Phase 2 template. The selected Next.js Workers adapter will generate the entrypoint.
-// Copy into an active Wrangler config only after a staging deployment is approved.
-{
-  "name": "slv-academy",
-  "compatibility_date": "2026-11-28",
-  "compatibility_flags": ["nodejs_compat"]
-}

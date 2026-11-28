@@ -57,3 +57,5 @@ dialog:modal{
 .form-grid .form-error{margin:0;color:#9d2828;font-size:14px;grid-column:1/-1}
 .form-grid input[aria-invalid="true"]{border-color:#b93c3c}
 .form-grid button:disabled{opacity:.7;cursor:wait}
+
+.faculty-portrait.has-photo{display:block;min-height:0}.faculty-portrait.has-photo::before,.faculty-portrait.has-photo::after{display:none}.faculty-portrait-photo{display:block;width:100%;height:auto;aspect-ratio:1198/1196;object-fit:cover}.faculty-portrait-caption{padding:14px 18px 17px;text-align:center}.faculty-portrait-caption strong{display:block;margin:0;font-size:20px}.faculty-portrait-caption small{display:block;margin-top:3px;color:#c1d5e1}

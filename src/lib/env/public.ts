@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const publicSchema = z.object({
-  NEXT_PUBLIC_APP_ENV: z.enum(['local', 'production']),
+  NEXT_PUBLIC_APP_ENV: z.enum(['local', 'preview', 'production']),
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().startsWith('sb_publishable_').min(20),
 });
@@ -24,8 +24,8 @@ export function getPublicEnv() {
   if (result.data.NEXT_PUBLIC_APP_ENV === 'local' && (url.protocol !== 'http:' || !loopback)) {
     throw new Error('Local mode requires a loopback HTTP Supabase URL.');
   }
-  if (result.data.NEXT_PUBLIC_APP_ENV === 'production' && (url.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname))) {
-    throw new Error('Production mode requires a Supabase Cloud HTTPS URL.');
+  if (result.data.NEXT_PUBLIC_APP_ENV !== 'local' && (url.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname))) {
+    throw new Error(`${result.data.NEXT_PUBLIC_APP_ENV === 'production' ? 'Production' : 'Preview'} mode requires a Supabase Cloud HTTPS URL.`);
   }
   return {
     mode: result.data.NEXT_PUBLIC_APP_ENV,

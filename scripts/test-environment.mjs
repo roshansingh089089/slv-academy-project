@@ -34,6 +34,14 @@ test('production public config accepts only Supabase Cloud HTTPS', () => {
     });
   }
 });
+test('preview public config accepts only Supabase Cloud HTTPS', () => {
+  withPublicEnv({ NEXT_PUBLIC_APP_ENV: 'preview', NEXT_PUBLIC_SUPABASE_URL: 'https://preview.supabase.co', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: key }, () => {
+    assert.equal(getPublicEnv().mode, 'preview');
+  });
+  withPublicEnv({ NEXT_PUBLIC_APP_ENV: 'preview', NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: key }, () => {
+    assert.throws(getPublicEnv, /Preview mode/);
+  });
+});
 test('placeholder keys and URL credentials are rejected', () => {
   withPublicEnv({ NEXT_PUBLIC_APP_ENV: 'local', NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'REPLACE_WITH_LOCAL_PUBLISHABLE_KEY' }, () => {
     assert.throws(getPublicEnv, /missing or invalid/);

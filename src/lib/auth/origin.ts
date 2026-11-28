@@ -8,7 +8,7 @@ export function isSameOriginPost(request: NextRequest) {
   if (!header || !host) return false;
   try {
     const origin = new URL(header);
-    const protocol = getSupabasePublicConfig().mode === 'production' ? 'https:' : 'http:';
+    const protocol = getSupabasePublicConfig().mode === 'local' ? 'http:' : 'https:';
     return origin.protocol === protocol && origin.host === host && origin.pathname === '/';
   } catch { return false; }
 }

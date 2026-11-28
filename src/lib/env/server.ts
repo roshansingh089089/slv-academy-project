@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { getPublicEnv } from './public';
 
 const serverSchema = z.object({
-  APP_ENV: z.enum(['local', 'production']),
+  APP_ENV: z.enum(['local', 'preview', 'production']),
   SUPABASE_SECRET_KEY: z.string().startsWith('sb_secret_').min(20),
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
 });
@@ -22,8 +22,8 @@ export function getServerEnv() {
   if (result.data.APP_ENV !== publicEnv.mode) {
     throw new Error('Public and server environment modes do not match.');
   }
-  if (result.data.APP_ENV === 'production' && !result.data.TURNSTILE_SECRET_KEY) {
-    throw new Error('Production mode requires server-side Turnstile verification.');
+  if (result.data.APP_ENV !== 'local' && !result.data.TURNSTILE_SECRET_KEY) {
+    throw new Error('Cloud mode requires server-side Turnstile verification.');
   }
   return { ...publicEnv, ...result.data };
 }
