@@ -1,0 +1,22 @@
+create extension if not exists pgtap with schema extensions;
+set search_path = public, extensions;
+begin;
+select plan(15);
+select has_table('public', 'profiles', 'profiles table exists');
+select has_table('public', 'students', 'students table exists');
+select has_table('public', 'student_guardians', 'student_guardians table exists');
+select has_table('public', 'guardian_consents', 'guardian_consents table exists');
+select has_table('public', 'teachers', 'teachers table exists');
+select has_table('public', 'courses', 'courses table exists');
+select has_table('public', 'batches', 'batches table exists');
+select has_table('public', 'class_slots', 'class_slots table exists');
+select has_table('public', 'enquiries', 'enquiries table exists');
+select has_table('public', 'enquiry_followups', 'enquiry_followups table exists');
+select has_table('public', 'bookings', 'bookings table exists');
+select has_table('public', 'enrollments', 'enrollments table exists');
+select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relname in ('profiles','students','student_guardians','guardian_consents','teachers','courses','batches','class_slots','enquiries','enquiry_followups','bookings','enrollments') and c.relrowsecurity), 12::bigint, 'RLS enabled on every application table');
+select is((select count(*) from public.students), 2::bigint, 'two synthetic students seeded');
+select is((select count(*) from public.courses), 4::bigint, 'four synthetic courses seeded');
+select * from finish();
+rollback;

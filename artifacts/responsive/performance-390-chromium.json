@@ -1,0 +1,7 @@
+{
+  "network": "1.6 Mbps down, 750 Kbps up, 150 ms latency (CDP emulation)",
+  "domContentLoadedMs": 539,
+  "loadMs": 1311,
+  "resourceTransferBytes": 183896,
+  "resourceCount": 9
+}

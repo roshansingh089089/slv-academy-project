@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Playwright runtime output; keep curated responsive screenshots.
+test-results/
+artifacts/playwright-report/
+
+# Cloudflare local secret and build files
+.dev.vars*
+.wrangler/
+.open-next/

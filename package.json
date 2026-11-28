@@ -1,0 +1,41 @@
+{
+  "name": "slv-academy-project",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:responsive": "playwright test",
+    "db:start": "supabase start -x realtime,storage-api,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor",
+    "db:stop": "supabase stop",
+    "db:test": "supabase test db && node --test tests/local-api.test.mjs",
+    "db:types": "supabase gen types --lang typescript --schema public > src/lib/supabase/database.types.ts",
+    "check:migrations": "node scripts/check-migration-boundary.mjs",
+    "ci:env": "node scripts/ci-local-env.mjs",
+    "test:env": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/test-environment.mjs",
+    "admin:provision:local": "node scripts/provision-local-admin.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "supabase": "^3.4.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
